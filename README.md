@@ -7,6 +7,15 @@ Two styles: Regular and Bold. Latin letters, digits, punctuation and symbols (an
 Japanese kana and kanji, arrows, math and box drawing stay as they are.
 Latin keeps its half-width cell and Japanese its full-width (two-cell) cell, like the original.
 
+## Install
+
+```sh
+brew install --cask wk-j/tap/font-m-plus-code-taper
+```
+
+Then pick **M PLUS Code Taper**. Or download the `.ttf` files from the latest
+[Release](https://github.com/wk-j/m-plus-code-taper/releases/latest) and copy them into `~/Library/Fonts`.
+
 ## Build
 
 Needs [uv](https://docs.astral.sh/uv/) (installs Python 3.11+ and fontTools from the script's inline metadata).
