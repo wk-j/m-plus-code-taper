@@ -1,0 +1,23 @@
+# M PLUS Code Taper: M PLUS 1 Code whose stems narrow toward their free ends.
+# M PLUS 1 Code is SIL OFL 1.1 with no Reserved Font Name, so a renamed derivative is allowed.
+
+family = "M PLUS Code Taper"
+# Latin is half-width (500 units), Japanese is full-width (1000): two cells. Both stay mapped.
+double_width = true
+
+# Variable font (wght 100-700) from google/fonts (ofl/mplus1code), pinned per style below.
+source = "sources/MPLUS1Code[wght].ttf"
+
+[styles]
+"Regular" = { wght = 400 }
+"Bold" = { wght = 700 }
+
+[taper]
+# Latin letters, digits, punctuation and symbols, Vietnamese. Kana, kanji, full-width forms,
+# arrows, math operators and box drawing stay as they are.
+unicodes = ["0021-007E", "00A1-024F", "1E00-1EFF", "2010-205E", "20A0-20CF"]
+# Half of each stem end's width goes, over the last 200 units.
+amount = 0.5
+length = 200
+# Widest stem end that gets tapered. Regular stems end 70-130 wide; Bold diagonals (A V W k v w) up to 190.
+max_end = 200

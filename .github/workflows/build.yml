@@ -1,0 +1,43 @@
+name: Build fonts
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Build M PLUS Code Taper
+        run: uv run build.py m-plus-code-taper.toml
+
+      - name: Package
+        run: |
+          mkdir -p package/MPLUSCodeTaper
+          cp dist/MPLUSCodeTaper/*.ttf OFL.txt README.md package/MPLUSCodeTaper/
+          cd package && zip -r ../MPLUSCodeTaper.zip MPLUSCodeTaper
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: MPLUSCodeTaper
+          path: package/MPLUSCodeTaper
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            MPLUSCodeTaper.zip
+            dist/MPLUSCodeTaper/*.ttf
+          generate_release_notes: true
