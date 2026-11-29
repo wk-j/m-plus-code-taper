@@ -13,7 +13,13 @@ Latin keeps its half-width cell and Japanese its full-width (two-cell) cell, lik
 brew install --cask wk-j/tap/font-m-plus-code-taper
 ```
 
-Then pick **M PLUS Code Taper**. Or download the `.ttf` files from the latest
+Then pick **M PLUS Code Taper**. For the color family:
+
+```sh
+brew install --cask wk-j/tap/font-m-plus-code-taper-color
+```
+
+Then pick **M PLUS Code Taper Color**. Or download the `.ttf` files from the latest
 [Release](https://github.com/wk-j/m-plus-code-taper/releases/latest) and copy them into `~/Library/Fonts`.
 
 ## Color variant (COLRv0)
@@ -21,6 +27,10 @@ Then pick **M PLUS Code Taper**. Or download the `.ttf` files from the latest
 A separate family, **M PLUS Code Taper Color**, adds a two-layer COLRv0 drop
 shadow. It installs alongside the monochrome face (different name-table IDs and
 PostScript names: `MPLUSCodeTaperColor-Regular` / `-Bold`).
+
+```sh
+brew install --cask wk-j/tap/font-m-plus-code-taper-color
+```
 
 ![M PLUS Code Taper Color specimen: Regular and Bold, a code sample, and the Default, Warm, Cool and Retro shadow palettes](docs/color-preview.png)
 
@@ -81,7 +91,6 @@ Limitations:
   Figma, and other apps that paint color fonts.
 - Safari, Chrome, Edge and Firefox all paint COLRv0. Palettes are selected
   with CSS `font-palette` / `@font-palette-values`.
-- This variant is not in the Homebrew cask or a tagged Release yet.
 - `build_color.py` clears the `OVERLAP_SIMPLE` glyf flag inherited from the
   source so the color fonts pass Chrome's OpenType Sanitizer and work as
   web fonts. The monochrome face is unchanged.
