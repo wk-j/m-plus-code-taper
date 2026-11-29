@@ -7,13 +7,7 @@ Two styles: Regular and Bold. Latin letters, digits, punctuation and symbols (an
 Japanese kana and kanji, arrows, math and box drawing stay as they are.
 Latin keeps its half-width cell and Japanese its full-width (two-cell) cell, like the original.
 
-The build also adds a small set of half-width terminal/status symbols that
-M PLUS 1 Code does not have (⏵ ▸ ▶ ● ⏺ ○ ⏴ ⏶ ⏷ ◂ ◀ → ✔ ✘ ✱ ✻ ⎿), centered
-on the Latin math axis so they line up with hyphen, greater and bullet in
-terminals. Without them, an app that falls back to another font for those
-codepoints can sit the fallback on a different baseline.
-
-![Before and after: a Claude Code status line at 16px and 32px, with ⏵ and ● first falling back (sitting high) and then drawn in-font on the Latin math axis](docs/baseline-before-after.png)
+The build also adds a small set of half-width [terminal and status symbols](docs/terminal-symbols.md).
 
 ## Install
 
