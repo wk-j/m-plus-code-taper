@@ -15,7 +15,9 @@ For every style in the config:
   6. copy the `always_on` features into `calt`, so they are on by default wherever
      contextual alternates are on (most editors and terminals);
   7. rename the family and set the style-linking flags, plus the monospace flags unless
-     the config sets `monospace = false`.
+     the config sets `monospace = false`;
+  8. add half-width terminal/status symbols (⏵ ▸ ▶ ● and neighbours) on the Latin
+     math axis, and clear inherited OVERLAP_SIMPLE flags so the file passes ots.
 
 Usage: uv run tools/fontbuild/build.py [CONFIG] [--out-dir DIR]
 """
@@ -38,6 +40,8 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.scaleUpem import scale_upem
 from fontTools.ttLib.tables import otTables, ttProgram
+
+from add_symbols import add_terminal_symbols, strip_overlap_simple_flags
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.varLib.instancer import instantiateVariableFont
 
@@ -172,6 +176,10 @@ def build_style(config: dict, style: str, axes: dict[str, float], path: Path) ->
         set_monospace_flags(font, cell)
     set_names(font, config["family"], style)
     set_style_flags(font, style, slant)
+    n_sym = add_terminal_symbols(font, style)
+    n_flag = strip_overlap_simple_flags(font)
+    if n_sym or n_flag:
+        print(f"{style}: added {n_sym} terminal symbols, cleared OVERLAP_SIMPLE on {n_flag} glyphs")
     font.save(path)
 
 

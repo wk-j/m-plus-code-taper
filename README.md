@@ -7,6 +7,14 @@ Two styles: Regular and Bold. Latin letters, digits, punctuation and symbols (an
 Japanese kana and kanji, arrows, math and box drawing stay as they are.
 Latin keeps its half-width cell and Japanese its full-width (two-cell) cell, like the original.
 
+The build also adds a small set of half-width terminal/status symbols that
+M PLUS 1 Code does not have (⏵ ▸ ▶ ● ⏺ ○ ⏴ ⏶ ⏷ ◂ ◀ → ✔ ✘ ✱ ✻ ⎿), centered
+on the Latin math axis so they line up with hyphen, greater and bullet in
+terminals. Without them, an app that falls back to another font for those
+codepoints can sit the fallback on a different baseline.
+
+![Before and after: a Claude Code status line at 16px and 32px, with ⏵ and ● first falling back (sitting high) and then drawn in-font on the Latin math axis](docs/baseline-before-after.png)
+
 ## Install
 
 ```sh
@@ -86,14 +94,19 @@ Palettes change only the shadow (palette entry 0, labeled Shadow):
 
 Limitations:
 
-- Terminals and most code editors ignore COLR and show the monochrome fallback
-  (the original outlines, no shadow). This family is meant for the browser,
-  Figma, and other apps that paint color fonts.
+- Use the monochrome family **M PLUS Code Taper** for code in editors and
+  terminals. Some of them (including Zed and Rex) draw every COLR layer in
+  the syntax / text color and ignore the CPAL palette, so the Color family's
+  shadow shows up as a same-color jagged offset at the bottom-right.
+  **M PLUS Code Taper Color** is for the web and for design apps that honor
+  COLR palettes (Figma, browsers with `font-palette`).
+- Terminals and most code editors otherwise ignore COLR and show the
+  monochrome fallback (the original outlines, no shadow).
 - Safari, Chrome, Edge and Firefox all paint COLRv0. Palettes are selected
   with CSS `font-palette` / `@font-palette-values`.
-- `build_color.py` clears the `OVERLAP_SIMPLE` glyf flag inherited from the
-  source so the color fonts pass Chrome's OpenType Sanitizer and work as
-  web fonts. The monochrome face is unchanged.
+- `build.py` and `build_color.py` clear the `OVERLAP_SIMPLE` glyf flag
+  inherited from the source so both families pass Chrome's OpenType
+  Sanitizer and work as web fonts.
 
 ## Build
 
@@ -101,6 +114,8 @@ Needs [uv](https://docs.astral.sh/uv/) (installs Python 3.11+ and fontTools from
 
 ```sh
 uv run build.py m-plus-code-taper.toml
+# then, for the Color family:
+uv run build_color.py
 ```
 
 Output: `dist/MPLUSCodeTaper/MPLUSCodeTaper-{Regular,Bold}.ttf`.
