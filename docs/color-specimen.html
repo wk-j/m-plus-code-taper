@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>M PLUS Code Taper Color — specimen</title>
+  <style>
+    @font-face {
+      font-family: "M PLUS Code Taper Color";
+      src: url("../fonts/color/MPLUSCodeTaperColor-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "M PLUS Code Taper Color";
+      src: url("../fonts/color/MPLUSCodeTaperColor-Bold.ttf") format("truetype");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    /* Palettes only change the shadow. The main layer is 0xFFFF (currentColor). */
+    @font-palette-values --ink {
+      font-family: "M PLUS Code Taper Color";
+      base-palette: 0;
+    }
+    @font-palette-values --warm {
+      font-family: "M PLUS Code Taper Color";
+      base-palette: 1;
+    }
+    @font-palette-values --cool {
+      font-family: "M PLUS Code Taper Color";
+      base-palette: 2;
+    }
+    @font-palette-values --retro {
+      font-family: "M PLUS Code Taper Color";
+      base-palette: 3;
+    }
+
+    :root {
+      --paper: #f3efe6;
+      --ink: #1a1c1f;
+      --muted: #5c6370;
+      --line: #d9d3c7;
+      --dark: #16181c;
+      --dark-ink: #f3efe6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "M PLUS Code Taper Color", ui-monospace, monospace;
+      font-palette: --ink;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      width: 1280px;
+      margin: 0 auto;
+      padding: 48px 56px 64px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .lede {
+      max-width: 34em;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    h2 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin: 36px 0 14px;
+    }
+
+    .weights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 22px 24px 20px;
+    }
+
+    .card .label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .hero {
+      font-size: 34px;
+      line-height: 1.35;
+    }
+
+    .regular { font-weight: 400; }
+    .bold { font-weight: 700; }
+
+    .alphabet {
+      font-size: 22px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .code-wrap {
+      background: var(--dark);
+      color: var(--dark-ink);
+      border-radius: 12px;
+      padding: 22px 26px;
+      overflow: hidden;
+    }
+
+    .code-wrap pre {
+      font-family: "M PLUS Code Taper Color", ui-monospace, monospace;
+      font-palette: --cool;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1.6;
+      color: #e8edf2;
+    }
+
+    .code-wrap .label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9aa3ad;
+      margin-bottom: 12px;
+    }
+
+    .palettes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .swatch {
+      border-radius: 12px;
+      padding: 18px 20px 16px;
+      border: 1px solid var(--line);
+    }
+
+    .swatch header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      border: 0;
+      padding: 0;
+      margin: 0 0 12px;
+    }
+
+    .swatch .name { font-weight: 700; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .swatch .hex { font-size: 12px; color: var(--muted); }
+
+    .swatch .sample {
+      font-size: 26px;
+      line-height: 1.4;
+    }
+
+    .swatch.light { background: #fffdf8; color: #1a1c1f; }
+    .swatch.dark { background: var(--dark); color: #f4f0e8; border-color: #2a2e34; }
+    .swatch.dark .hex { color: #9aa3ad; }
+
+    .p-ink { font-palette: --ink; }
+    .p-warm { font-palette: --warm; }
+    .p-cool { font-palette: --cool; }
+    .p-retro { font-palette: --retro; }
+
+    .colors {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .tint {
+      background: #fffdf8;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .tint .label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .tint .sample { font-size: 22px; font-weight: 700; line-height: 1.35; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <div class="eyebrow">COLRv0 specimen</div>
+        <h1>M PLUS Code Taper Color</h1>
+      </div>
+      <p class="lede">
+        Two-layer color variant of M PLUS Code Taper. The main glyph follows
+        the current text color (CPAL index 0xFFFF). Palettes change only the
+        drop shadow, offset 40 units (4% of em) down-right. Monospace metrics
+        are unchanged.
+      </p>
+    </header>
+
+    <h2>Regular and Bold</h2>
+    <div class="weights">
+      <div class="card">
+        <div class="label">Regular · Default palette</div>
+        <p class="hero regular p-ink">The quick brown fox jumps over the lazy dog.</p>
+      </div>
+      <div class="card">
+        <div class="label">Bold · Default palette</div>
+        <p class="hero bold p-ink">The quick brown fox jumps over the lazy dog.</p>
+      </div>
+    </div>
+
+    <div class="weights" style="margin-top: 16px;">
+      <div class="card">
+        <div class="label">Regular · alphabet</div>
+        <p class="alphabet regular p-ink">ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789 [{(&lt;&gt;)}]
+.,;:?!@#$%^*+=_-|/\</p>
+      </div>
+      <div class="card">
+        <div class="label">Bold · alphabet</div>
+        <p class="alphabet bold p-ink">ABCDEFGHIJKLMNOPQRSTUVWXYZ
+abcdefghijklmnopqrstuvwxyz
+0123456789 [{(&lt;&gt;)}]
+.,;:?!@#$%^*+=_-|/\</p>
+      </div>
+    </div>
+
+    <h2>Code sample · Cool palette on a dark ground</h2>
+    <div class="code-wrap">
+      <div class="label">Regular · font-palette: --cool · color inherited</div>
+      <pre>def taper(stem, amount=0.5, length=200):
+    """Narrow a stem toward its free end."""
+    end = stem.width * (1 - amount)
+    return {"start": stem.width, "end": end, "over": length}
+
+for name in ("Regular", "Bold"):
+    print(f"M PLUS Code Taper Color {name}")</pre>
+    </div>
+
+    <h2>Palettes · shadow swatches, same text color</h2>
+    <div class="palettes">
+      <div class="swatch light p-ink">
+        <header>
+          <span class="name">Default</span>
+          <span class="hex">shadow #3D4A5C · light grounds</span>
+        </header>
+        <p class="sample regular">SUM(price * qty) // ink shadow</p>
+        <p class="sample bold">M PLUS Code Taper Color</p>
+      </div>
+      <div class="swatch light p-warm">
+        <header>
+          <span class="name">Warm</span>
+          <span class="hex">shadow #C05621 · burnt sienna</span>
+        </header>
+        <p class="sample regular">SUM(price * qty) // warm shadow</p>
+        <p class="sample bold">M PLUS Code Taper Color</p>
+      </div>
+      <div class="swatch dark p-cool">
+        <header>
+          <span class="name">Cool</span>
+          <span class="hex">shadow #2A9BBE · teal</span>
+        </header>
+        <p class="sample regular">SUM(price * qty) // cool shadow</p>
+        <p class="sample bold">M PLUS Code Taper Color</p>
+      </div>
+      <div class="swatch dark p-retro">
+        <header>
+          <span class="name">Retro</span>
+          <span class="hex">shadow #E23E6E · 80s magenta</span>
+        </header>
+        <p class="sample regular">SUM(price * qty) // retro shadow</p>
+        <p class="sample bold">M PLUS Code Taper Color</p>
+      </div>
+    </div>
+
+    <h2>Main layer follows CSS color</h2>
+    <div class="colors">
+      <div class="tint p-ink">
+        <div class="label">color: #1a1c1f · Default</div>
+        <p class="sample" style="color: #1a1c1f;">Aa 0123 xyz</p>
+      </div>
+      <div class="tint p-warm">
+        <div class="label">color: #1f4e79 · Warm</div>
+        <p class="sample" style="color: #1f4e79;">Aa 0123 xyz</p>
+      </div>
+      <div class="tint p-cool">
+        <div class="label">color: #0f6b4c · Cool</div>
+        <p class="sample" style="color: #0f6b4c;">Aa 0123 xyz</p>
+      </div>
+      <div class="tint p-retro">
+        <div class="label">color: #6b1d4e · Retro</div>
+        <p class="sample" style="color: #6b1d4e;">Aa 0123 xyz</p>
+      </div>
+    </div>
+
+    <footer>
+      Family name “M PLUS Code Taper Color” (PostScript MPLUSCodeTaperColor-Regular
+      / -Bold) so it can sit beside the monochrome family. Terminals and most
+      editors ignore COLR and show the original outlines only. Safari, Chrome,
+      Edge and Firefox all paint COLRv0. Override the shadow with
+      <code>override-colors: 0 #hex</code> in <code>@font-palette-values</code>.
+    </footer>
+  </div>
+</body>
+</html>
